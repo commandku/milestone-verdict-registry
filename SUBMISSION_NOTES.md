@@ -62,13 +62,27 @@ Verdict `DELIVERED`, with a short evidence note grounded in the opening
 sentence and snippet sections of the source page. Evidence wording can vary.
 The verdict is the consensus field.
 
+## Live deployment
+
+- Network: GenLayer Studio Next, chain 61997.
+- Contract: `0x2411dC37eeD3fA6a8F9c6cC3D5d5f4B1c2E38A4f`
+- Explorer: https://explorer-studio-next.genlayer.com/address/0x2411dC37eeD3fA6a8F9c6cC3D5d5f4B1c2E38A4f
+- Deploy transaction: `0xb6d67847e55d3104543b1a920d155290eed731122b493e081eb7d6501b9fd058`, finalized.
+- First milestone attempt: `0x41b51b781dc44aba3ab0ad195b093cb407a7f7b699d2f4ce016891dea2f164d0`, finalized as undetermined after
+  validators failed to reach consensus, so no receipt was stored.
+- Retry transaction: `0x21e358b14140533cd6977e7e8e8f829e77d6f9813c0558de62b77926a67a9736`, finalized, verdict `DELIVERED`.
+- Read back: `get_count()` returned `1`. `get_record(0)` matched
+  `get_latest()`.
+
 ## Validation
 
 - Python syntax checked locally with `py_compile`.
 - API names checked against official GenLayer docs and the GenVM v0.4
   migration guide.
-- Live deployment and receipt evidence are recorded in the README after the
-  Studio Next test.
+- Deployed on Studio Next and finalized.
+- Live milestone call finalized under full consensus after one undetermined
+  attempt, showing consensus is not rubber stamped.
+- Receipt read back with `get_count`, `get_record`, and `get_latest`.
 
 ## Known limits
 

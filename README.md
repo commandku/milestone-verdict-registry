@@ -71,6 +71,19 @@ Validators compare only the verdict field. Evidence wording may differ
 between LLMs, so it is stored from the accepted leader result but is not
 required to match word for word.
 
+## Live testnet deployment
+
+Deployed on GenLayer Studio Next, chain 61997.
+
+- Contract: `0x2411dC37eeD3fA6a8F9c6cC3D5d5f4B1c2E38A4f`
+- Explorer: https://explorer-studio-next.genlayer.com/address/0x2411dC37eeD3fA6a8F9c6cC3D5d5f4B1c2E38A4f
+- Deploy transaction: `0xb6d67847e55d3104543b1a920d155290eed731122b493e081eb7d6501b9fd058`, finalized.
+- First milestone attempt: `0x41b51b781dc44aba3ab0ad195b093cb407a7f7b699d2f4ce016891dea2f164d0`, finalized as undetermined after
+  validators failed to reach consensus, so no receipt was stored.
+- Retry transaction: `0x21e358b14140533cd6977e7e8e8f829e77d6f9813c0558de62b77926a67a9736`, finalized, verdict `DELIVERED`.
+- Read back after the retry: `get_count()` returned `1`, and
+  `get_record(0)` matched `get_latest()`.
+
 ## Example
 
 Input:
